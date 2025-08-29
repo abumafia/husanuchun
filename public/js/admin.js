@@ -82,7 +82,7 @@ async function handlePostSubmit(event) {
     }
     
     try {
-        const response = await fetch('/api/posts', {
+        const response = await fetch('https://husanuchun.onrender.com/api/posts', {
             method: 'POST',
             body: formData
         });
@@ -117,7 +117,7 @@ async function handleGallerySubmit(event) {
     formData.append('galleryImage', imageFile);
     
     try {
-        const response = await fetch('/api/gallery', {
+        const response = await fetch('https://husanuchun.onrender.com/api/gallery', {
             method: 'POST',
             body: formData
         });
@@ -154,7 +154,7 @@ async function handleVideoSubmit(event) {
     formData.append('videoThumbnail', thumbnailFile);
     
     try {
-        const response = await fetch('/api/videos', {
+        const response = await fetch('https://husanuchun.onrender.com/api/videos', {
             method: 'POST',
             body: formData
         });
@@ -175,7 +175,7 @@ async function handleVideoSubmit(event) {
 // Postlarni yuklash
 async function loadPosts() {
     try {
-        const response = await fetch('/api/posts');
+        const response = await fetch('https://husanuchun.onrender.com/api/posts');
         const posts = await response.json();
         
         const postsList = document.getElementById('posts-list');
@@ -208,7 +208,7 @@ async function loadPosts() {
 // Galereyani yuklash
 async function loadGallery() {
     try {
-        const response = await fetch('/api/gallery');
+        const response = await fetch('https://husanuchun.onrender.com/api/gallery');
         const gallery = await response.json();
         
         const galleryList = document.getElementById('gallery-list');
@@ -235,7 +235,7 @@ async function loadGallery() {
 // Videolarni yuklash
 async function loadVideos() {
     try {
-        const response = await fetch('/api/videos');
+        const response = await fetch('https://husanuchun.onrender.com/api/videos');
         const videos = await response.json();
         
         const videosList = document.getElementById('videos-list');
@@ -274,7 +274,7 @@ async function loadVideos() {
 // Xabarlarni yuklash
 async function loadMessages() {
     try {
-        const response = await fetch('/api/messages');
+        const response = await fetch('https://husanuchun.onrender.com/api/messages');
         const messages = await response.json();
         
         const messagesList = document.getElementById('messages-list');
@@ -303,7 +303,7 @@ async function loadMessages() {
 async function deletePost(postId) {
     if (confirm('Postni o\'chirishni istaysizmi?')) {
         try {
-            const response = await fetch(`/api/posts/${postId}`, {
+            const response = await fetch(`https://husanuchun.onrender.com/api/posts/${postId}`, {
                 method: 'DELETE'
             });
             
@@ -324,7 +324,7 @@ async function deletePost(postId) {
 async function deleteGalleryItem(itemId) {
     if (confirm('Rasmni o\'chirishni istaysizmi?')) {
         try {
-            const response = await fetch(`/api/gallery/${itemId}`, {
+            const response = await fetch(`https://husanuchun.onrender.com/api/gallery/${itemId}`, {
                 method: 'DELETE'
             });
             
@@ -345,7 +345,7 @@ async function deleteGalleryItem(itemId) {
 async function deleteVideo(videoId) {
     if (confirm('Videoni o\'chirishni istaysizmi?')) {
         try {
-            const response = await fetch(`/api/videos/${videoId}`, {
+            const response = await fetch(`https://husanuchun.onrender.com/api/videos/${videoId}`, {
                 method: 'DELETE'
             });
             
@@ -366,7 +366,7 @@ async function deleteVideo(videoId) {
 async function deleteMessage(messageId) {
     if (confirm('Xabarni o\'chirishni istaysizmi?')) {
         try {
-            const response = await fetch(`/api/messages/${messageId}`, {
+            const response = await fetch(`https://husanuchun.onrender.com/api/messages/${messageId}`, {
                 method: 'DELETE'
             });
             
