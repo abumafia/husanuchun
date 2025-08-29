@@ -102,7 +102,7 @@ function createParticles() {
 // Postlarni yuklash
 async function loadPosts() {
     try {
-        const response = await fetch('/api/posts');
+        const response = await fetch('https://husanuchun.onrender.com/api/posts');
         const posts = await response.json();
         
         const postsContainer = document.getElementById('posts-container');
@@ -171,7 +171,7 @@ function openImageModal(imageUrl) {
 // Galereyani yuklash
 async function loadGallery() {
     try {
-        const response = await fetch('/api/gallery');
+        const response = await fetch('https://husanuchun.onrender.com/api/gallery');
         const gallery = await response.json();
         
         const galleryContainer = document.getElementById('gallery-container');
@@ -198,7 +198,7 @@ async function loadGallery() {
 // Video modalini ochish
 async function openVideoModal(videoId, index = 0) {
     try {
-        const response = await fetch(`/api/videos/${videoId}`);
+        const response = await fetch(`https://husanuchun.onrender.com/api/videos/${videoId}`);
         const video = await response.json();
         
         const modalVideo = document.getElementById('modal-video');
@@ -287,7 +287,7 @@ function demoVideoModal() {
 // Videolarni yuklash (demo rejim)
 async function loadVideos() {
     try {
-        const response = await fetch('/api/videos');
+        const response = await fetch('https://husanuchun.onrender.com/api/videos');
         videos = await response.json();
         
         // Agar API dan javob kelmasa, demo ma'lumotlardan foydalanish
@@ -509,7 +509,7 @@ function toggleReplyForm(commentId) {
 // Videoni like qilish
 async function likeVideo(videoId) {
     try {
-        const response = await fetch(`/api/videos/${videoId}/like`, {
+        const response = await fetch(`https://husanuchun.onrender.com/api/videos/${videoId}/like`, {
             method: 'POST'
         });
         
@@ -533,7 +533,7 @@ async function addComment(event) {
     if (!username || !text) return;
     
     try {
-        const response = await fetch(`/api/videos/${currentVideoId}/comment`, {
+        const response = await fetch(`https://husanuchun.onrender.com/api/videos/${currentVideoId}/comment`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -556,7 +556,7 @@ async function addComment(event) {
 // Commentni like qilish
 async function likeComment(commentId) {
     try {
-        const response = await fetch(`/api/videos/${currentVideoId}/comment/${commentId}/like`, {
+        const response = await fetch(`https://husanuchun.onrender.com/api/videos/${currentVideoId}/comment/${commentId}/like`, {
             method: 'POST'
         });
         
@@ -577,7 +577,7 @@ async function addReply(commentId) {
     if (!username || !text) return;
     
     try {
-        const response = await fetch(`/api/videos/${currentVideoId}/comment/${commentId}/reply`, {
+        const response = await fetch(`https://husanuchun.onrender.com/api/videos/${currentVideoId}/comment/${commentId}/reply`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -601,7 +601,7 @@ async function addReply(commentId) {
 async function likeReply(commentId, replyId) {
     try {
         // Bu API endpointini server.js ga qo'shish kerak
-        const response = await fetch(`/api/videos/${currentVideoId}/comment/${commentId}/reply/${replyId}/like`, {
+        const response = await fetch(`https://husanuchun.onrender.com/api/videos/${currentVideoId}/comment/${commentId}/reply/${replyId}/like`, {
             method: 'POST'
         });
         
@@ -623,7 +623,7 @@ async function handleContactSubmit(event) {
     const message = document.getElementById('message').value;
     
     try {
-        const response = await fetch('/api/messages', {
+        const response = await fetch('https://husanuchun.onrender.com/api/messages', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
