@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Blog Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --quantum-primary: #0ff0fc;
+            --quantum-secondary: #4a00e0;
+            --quantum-accent: #f50057;
+            --quantum-dark: #0a0a1a;
+            --quantum-darker: #050510;
+        }
+        
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: var(--quantum-darker);
+            color: white;
+        }
+        
+        .quantum-bg {
+            background: linear-gradient(125deg, var(--quantum-dark), var(--quantum-darker));
+        }
+        
+        .quantum-card {
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 240, 252, 0.2);
+            border-radius: 16px;
+        }
+        
+        .quantum-btn {
+            background: linear-gradient(90deg, var(--quantum-secondary), var(--quantum-primary));
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(15, 240, 252, 0.5);
+        }
+        
+        .quantum-text {
+            background: linear-gradient(90deg, var(--quantum-primary), var(--quantum-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .admin-nav {
+            background: rgba(5, 5, 16, 0.9);
+        }
+        
+        .admin-nav-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(15, 240, 252, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-nav-item:hover, .admin-nav-item.active {
+            background: rgba(15, 240, 252, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="quantum-bg min-h-screen">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="admin-nav w-64 min-h-screen">
+            <div class="p-6 text-2xl font-bold quantum-text">QUANTUM ADMIN</div>
+            
+            <div class="admin-nav-item active" data-tab="posts">
+                <i class="fas fa-newspaper mr-3"></i>
+                <span>Postlar</span>
+            </div>
+            
+            <div class="admin-nav-item" data-tab="gallery">
+                <i class="fas fa-images mr-3"></i>
+                <span>Galereya</span>
+            </div>
+            
+            <div class="admin-nav-item" data-tab="videos">
+                <i class="fas fa-video mr-3"></i>
+                <span>Videolar</span>
+            </div>
+            
+            <div class="admin-nav-item" data-tab="messages">
+                <i class="fas fa-envelope mr-3"></i>
+                <span>Xabarlar</span>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-grow p-8">
+            <!-- Posts Tab -->
+            <div id="posts-tab" class="tab-content active">
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Post Qo'shish</h2>
+                
+                <form id="post-form" class="quantum-card p-6 mb-8">
+                    <div class="mb-4">
+                        <label class="block mb-2">Sarlavha</label>
+                        <input type="text" id="post-title" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2">Matn</label>
+                        <textarea id="post-content" rows="5" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2">Media Turi</label>
+                        <select id="post-media-type" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                            <option value="image">Rasm</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4" id="post-image-field">
+                        <label class="block mb-2">Rasm</label>
+                        <input type="file" id="post-image" accept="image/*" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]">
+                    </div>
+                    
+                    <div class="mb-4 hidden" id="post-video-field">
+                        <label class="block mb-2">Video</label>
+                        <input type="file" id="post-video" accept="video/*" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]">
+                    </div>
+                    
+                    <button type="submit" class="quantum-btn">Post Qo'shish</button>
+                </form>
+                
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Mavjud Postlar</h2>
+                <div id="posts-list" class="space-y-4">
+                    <!-- Postlar ro'yxati -->
+                </div>
+            </div>
+            
+            <!-- Gallery Tab -->
+            <div id="gallery-tab" class="tab-content">
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Galereyaga Rasm Qo'shish</h2>
+                
+                <form id="gallery-form" class="quantum-card p-6 mb-8">
+                    <div class="mb-4">
+                        <label class="block mb-2">Sarlavha</label>
+                        <input type="text" id="gallery-title" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2">Rasm</label>
+                        <input type="file" id="gallery-image" accept="image/*" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                    </div>
+                    
+                    <button type="submit" class="quantum-btn">Rasm Qo'shish</button>
+                </form>
+                
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Galereya Rasmlari</h2>
+                <div id="gallery-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Galereya rasmlari -->
+                </div>
+            </div>
+            
+            <!-- Videos Tab -->
+            <div id="videos-tab" class="tab-content">
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Video Qo'shish</h2>
+                
+                <form id="video-form" class="quantum-card p-6 mb-8">
+                    <div class="mb-4">
+                        <label class="block mb-2">Sarlavha</label>
+                        <input type="text" id="video-title" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2">Video</label>
+                        <input type="file" id="gallery-video" accept="video/*" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block mb-2">Video uchun rasm (thumbnail)</label>
+                        <input type="file" id="video-thumbnail" accept="image/*" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                    </div>
+                    
+                    <button type="submit" class="quantum-btn">Video Qo'shish</button>
+                </form>
+                
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Mavjud Videolar</h2>
+                <div id="videos-list" class="space-y-4">
+                    <!-- Videolar ro'yxati -->
+                </div>
+            </div>
+            
+            <!-- Messages Tab -->
+            <div id="messages-tab" class="tab-content">
+                <h2 class="text-3xl font-bold mb-6 quantum-text">Foydalanuvchi Xabarlari</h2>
+                
+                <div id="messages-list" class="space-y-4">
+                    <!-- Xabarlar ro'yxati -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

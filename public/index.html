@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Blog 2090</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --quantum-primary: #0ff0fc;
+            --quantum-secondary: #4a00e0;
+            --quantum-accent: #f50057;
+            --quantum-dark: #0a0a1a;
+            --quantum-darker: #050510;
+        }
+        
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: var(--quantum-darker);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .quantum-bg {
+            background: linear-gradient(125deg, var(--quantum-dark), var(--quantum-darker));
+        }
+        
+        .quantum-card {
+            background: rgba(10, 10, 26, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(15, 240, 252, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(15, 240, 252, 0.2);
+        }
+        
+        .quantum-btn {
+            background: linear-gradient(90deg, var(--quantum-secondary), var(--quantum-primary));
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quantum-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(15, 240, 252, 0.5);
+        }
+        
+        .quantum-text {
+            background: linear-gradient(90deg, var(--quantum-primary), var(--quantum-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .quantum-border {
+            border: 1px solid rgba(15, 240, 252, 0.3);
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(15, 240, 252, 0.3);
+        }
+        
+        /* Animatsiyalar */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .animate-pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .animate-spin-slow {
+            animation: spin 20s linear infinite;
+        }
+        
+        /* Quantum effektlari */
+        .quantum-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--quantum-primary);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        /* Scroll effektlari */
+        .scroll-gallery {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+        }
+        
+        .scroll-gallery::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scroll-gallery-item {
+            scroll-snap-align: start;
+            flex: 0 0 auto;
+        }
+        
+        /* Video modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 16, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        /* Sectionlar orasida smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+                /* Galereya uchun yangi uslublar */
+        .gallery-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        
+        .gallery-container::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .gallery-item {
+            flex: 0 0 auto;
+            width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        
+        /* Video modal uchun yangi uslub */
+        .video-modal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 16, 0.98);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .video-modal-container.active {
+            display: flex;
+        }
+        
+        .video-player {
+            width: 100%;
+            height: 70vh;
+            background: #000;
+            position: relative;
+        }
+        
+        .video-interaction {
+            position: absolute;
+            right: 20px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .interaction-btn {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .interaction-btn:hover {
+            background: rgba(15, 240, 252, 0.7);
+            transform: scale(1.1);
+        }
+        
+        .interaction-count {
+            color: white;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .comments-section {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(10, 10, 26, 0.8);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .comment {
+            background: rgba(15, 240, 252, 0.1);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .comment-username {
+            font-weight: bold;
+            color: var(--quantum-primary);
+        }
+        
+        .comment-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .comment-action {
+            font-size: 12px;
+            cursor: pointer;
+            color: #ccc;
+        }
+        
+        .comment-action:hover {
+            color: var(--quantum-primary);
+        }
+        
+        .replies {
+            margin-left: 20px;
+            margin-top: 10px;
+            border-left: 2px solid var(--quantum-primary);
+            padding-left: 10px;
+        }
+
+        /* Video modal uchun yangi uslublar */
+.video-modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 16, 0.98);
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-modal-container.active {
+    display: flex;
+}
+
+.video-player {
+    width: 100%;
+    height: 70vh;
+    background: #000;
+    position: relative;
+}
+
+.video-player video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.video-interaction {
+    position: absolute;
+    right: 20px;
+    bottom: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.interaction-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.interaction-btn {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.interaction-btn:hover {
+    background: rgba(15, 240, 252, 0.7);
+    transform: scale(1.1);
+}
+
+.interaction-count {
+    color: white;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.comments-section {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(10, 10, 26, 0.8);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.comment {
+    background: rgba(15, 240, 252, 0.1);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.comment-username {
+    font-weight: bold;
+    color: var(--quantum-primary);
+}
+
+.comment-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.comment-action {
+    font-size: 12px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.comment-action:hover {
+    color: var(--quantum-primary);
+}
+
+.replies {
+    margin-left: 20px;
+    margin-top: 10px;
+    border-left: 2px solid var(--quantum-primary);
+    padding-left: 10px;
+}
+
+.reply-form {
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(15, 240, 252, 0.05);
+    border-radius: 8px;
+}
+
+/* Yuklash animatsiyasi */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(15, 240, 252, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--quantum-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Video modalini scroll qilish uchun */
+.video-modal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 16, 0.98);
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto; /* Scroll qilish imkoniyati */
+}
+
+.video-modal-container.active {
+    display: flex;
+}
+
+/* Video qismi fixed bo'ladi */
+.video-player {
+    width: 100%;
+    height: 70vh;
+    background: #000;
+    position: sticky;
+    top: 0;
+    z-index: 10001;
+}
+
+/* Commentlar bo'limi scroll qilinadi */
+.comments-section {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(10, 10, 26, 0.8);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px; /* Pastki margin qo'shildi */
+    max-height: none; /* Cheklovni olib tashlaymiz */
+    overflow-y: visible;
+}
+
+/* Vaqt ko'rinishi uchun */
+.comment-time {
+    font-size: 12px;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* Klaviatura navigatsiyasi uchun ko'rsatma */
+.video-help {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 8px;
+    color: white;
+    font-size: 12px;
+    display: none;
+}
+
+.video-player:hover .video-help {
+    display: block;
+}
+    </style>
+</head>
+<body class="quantum-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-opacity-90 bg-[#0a0a1a] py-4 px-8 flex justify-between items-center">
+        <div class="text-2xl font-bold quantum-text">QUANTUM 2090</div>
+        <div class="hidden md:flex space-x-8">
+            <a href="#home" class="hover:text-[#0ff0fc] transition">Bosh Sahifa</a>
+            <a href="#posts" class="hover:text-[#0ff0fc] transition">Postlar</a>
+            <a href="#gallery" class="hover:text-[#0ff0fc] transition">Galereya</a>
+            <a href="#videos" class="hover:text-[#0ff0fc] transition">Videolar</a>
+            <a href="#about" class="hover:text-[#0ff0fc] transition">Haqida</a>
+            <a href="#contact" class="hover:text-[#0ff0fc] transition">Bog'lanish</a>
+        </div>
+        <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-[#0a0a1a] z-40 flex flex-col items-center justify-center space-y-8 transform -translate-y-full transition-transform duration-300">
+        <a href="#home" class="text-2xl hover:text-[#0ff0fc] transition">Bosh Sahifa</a>
+        <a href="#posts" class="text-2xl hover:text-[#0ff0fc] transition">Postlar</a>
+        <a href="#gallery" class="text-2xl hover:text-[#0ff0fc] transition">Galereya</a>
+        <a href="#videos" class="text-2xl hover:text-[#0ff0fc] transition">Videolar</a>
+        <a href="#about" class="text-2xl hover:text-[#0ff0fc] transition">Haqida</a>
+        <a href="#contact" class="text-2xl hover:text-[#0ff0fc] transition">Bog'lanish</a>
+        <button id="close-menu" class="absolute top-6 right-6 text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center relative overflow-hidden px-4">
+        <!-- Quantum particles -->
+        <div id="particles-container" class="absolute inset-0 overflow-hidden"></div>
+        
+        <div class="text-center z-10 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                <span class="quantum-text">Quantum Dizayn</span> <span class="text-white">2090</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 text-gray-300">
+                Kelajakni his qiling - zamonaviy texnologiyalar va quantum dizaynning mukammal uygunlashuvi
+            </p>
+            <button class="quantum-btn text-lg">
+                <span>Batafsil</span>
+                <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+        
+        <div class="absolute bottom-10 animate-bounce">
+            <i class="fas fa-chevron-down text-3xl text-[#0ff0fc]"></i>
+        </div>
+    </section>
+
+    <!-- Posts Section -->
+    <section id="posts" class="py-20 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 quantum-text">So'nggi Postlar</h2>
+            
+            <div id="posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Postlar JavaScript orqali yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Galereya Section - Yangilangan -->
+    <section id="gallery" class="py-20 px-4 bg-[#050510]">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-16 quantum-text">Galereya</h2>
+            
+            <div class="gallery-container" id="gallery-container">
+                <!-- Rasmlar JavaScript orqali yuklanadi -->
+            </div>
+            
+            <div class="flex justify-center mt-8">
+                <button id="prev-btn" class="quantum-btn mr-4">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="next-btn" class="quantum-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+<!-- Videolar Section -->
+<section id="videos" class="py-20 px-4">
+    <div class="container mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-8 quantum-text">Videolar</h2>
+        
+        <div class="text-center mb-8">
+            <button id="demo-btn" class="quantum-btn" onclick="loadDemoVideos()">
+                <i class="fas fa-play-circle mr-2"></i> Demo Videolarni Ko'rsatish
+            </button>
+        </div>
+        
+        <div id="videos-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Videolar JavaScript orqali yuklanadi -->
+        </div>
+    </div>
+</section>
+
+<!-- Video Modal - Yangilangan -->
+<div class="video-modal-container" id="video-modal">
+    <button id="close-modal" class="absolute top-4 right-4 text-2xl text-white z-10">
+        <i class="fas fa-times"></i>
+    </button>
+    
+    <div class="video-player">
+        <video id="modal-video" class="w-full h-full" controls></video>
+        
+        <div class="video-help">
+            ← va → : Naviqatsiya<br>
+            Esc: Yopish
+        </div>
+        
+        <div class="video-interaction">
+            <div class="interaction-item">
+                <div class="interaction-btn" onclick="likeVideo(currentVideoId)">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="interaction-count" id="like-count">0</div>
+            </div>
+            
+            <div class="interaction-item">
+                <div class="interaction-btn" onclick="toggleComments()">
+                    <i class="fas fa-comment"></i>
+                </div>
+                <div class="interaction-count" id="comment-count">0</div>
+            </div>
+            
+            <div class="interaction-item">
+                <div class="interaction-btn" onclick="shareVideo()">
+                    <i class="fas fa-share"></i>
+                </div>
+                <div class="interaction-count">Ulashish</div>
+            </div>
+
+            <!-- Naviqatsiya tugmalari -->
+            <div class="interaction-item">
+                <div class="interaction-btn" onclick="playPrevVideo()">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="interaction-count">Oldingi</div>
+            </div>
+
+            <div class="interaction-item">
+                <div class="interaction-btn" onclick="playNextVideo()">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="interaction-count">Keyingi</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="comments-section" id="comments-section" style="display: none;">
+        <h3 class="text-xl font-bold mb-4 quantum-text">Izohlar</h3>
+        <div id="comments-container"></div>
+        
+        <div class="mt-4">
+            <h4 class="text-lg font-bold mb-2">Izoh qoldiring</h4>
+            <form onsubmit="addComment(event)" class="flex flex-col">
+                <input type="text" id="comment-username" placeholder="Ismingiz" class="mb-2 p-2 rounded bg-[#0a0a1a] border border-[#0ff0fc]" required>
+                <textarea id="comment-text" rows="2" placeholder="Izohingiz" class="mb-2 p-2 rounded bg-[#0a0a1a] border border-[#0ff0fc]" required></textarea>
+                <button type="submit" class="quantum-btn">Yuborish</button>
+            </form>
+        </div>
+    </div>
+</div>
+        
+        <div class="comments-section" id="comments-section" style="display: none;">
+            <h3 class="text-xl font-bold mb-4 quantum-text">Izohlar</h3>
+            <div id="comments-container"></div>
+            
+            <div class="mt-4">
+                <h4 class="text-lg font-bold mb-2">Izoh qoldiring</h4>
+                <form onsubmit="addComment(event)" class="flex flex-col">
+                    <input type="text" id="comment-username" placeholder="Ismingiz" class="mb-2 p-2 rounded bg-[#0a0a1a] border border-[#0ff0fc]" required>
+                    <textarea id="comment-text" rows="2" placeholder="Izohingiz" class="mb-2 p-2 rounded bg-[#0a0a1a] border border-[#0ff0fc]" required></textarea>
+                    <button type="submit" class="quantum-btn">Yuborish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-[#050510]">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-4xl font-bold text-center mb-16 quantum-text">Haqida</h2>
+            
+            <div class="quantum-card p-8">
+                <p class="text-lg mb-6">
+                    Bu sayt 2090-yildagi quantum dizayn va texnologiyalarining eng so'nggi tendensiyalarini aks ettiradi. 
+                    Virtual reallik, sun'iy intellekt va quantum hisoblash kabi texnologiyalar bilan qurilgan.
+                </p>
+                <p class="text-lg mb-6">
+                    Saytda siz yangi postlar, rasmlar va videolarni ko'rishingiz mumkin. 
+                    Barcha kontent MongoDB ma'lumotlar bazasida saqlanadi va hech qachon yo'qolmaydi.
+                </p>
+                <div class="flex justify-center mt-8">
+                    <div class="quantum-btn">Ko'proq Ma'lumot</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+        <div class="container mx-auto max-w-2xl">
+            <h2 class="text-4xl font-bold text-center mb-16 quantum-text">Bog'lanish</h2>
+            
+            <form id="contact-form" class="quantum-card p-8">
+                <div class="mb-6">
+                    <label for="name" class="block mb-2">Ismingiz</label>
+                    <input type="text" id="name" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block mb-2">Email</label>
+                    <input type="email" id="email" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required>
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block mb-2">Xabar</label>
+                    <textarea id="message" rows="5" class="w-full p-3 rounded-lg bg-[#0a0a1a] border border-[#0ff0fc] focus:outline-none focus:ring-2 focus:ring-[#0ff0fc]" required></textarea>
+                </div>
+                <button type="submit" class="quantum-btn w-full">Yuborish</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 px-4 bg-[#050510] text-center">
+        <div class="container mx-auto">
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="text-2xl text-[#0ff0fc] hover:text-white transition">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="#" class="text-2xl text-[#0ff0fc] hover:text-white transition">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="text-2xl text-[#0ff0fc] hover:text-white transition">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="text-2xl text-[#0ff0fc] hover:text-white transition">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+            <p class="text-gray-400">© 2090 Quantum Dizayn. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>
